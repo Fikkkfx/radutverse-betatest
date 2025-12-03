@@ -3,9 +3,6 @@ import DashboardLayout from "@/components/layout/DashboardLayout";
 import { CURRENT_SESSION_KEY, STORAGE_KEY } from "@/lib/ip-assistant/constants";
 import { getMessagePreview } from "@/lib/ip-assistant/utils";
 import { type ChatSession, type Message } from "@/lib/ip-assistant/types";
-import { TourGuideOverlay } from "@/components/tour/TourGuideOverlay";
-import { useTourGuide } from "@/hooks/useTourGuide";
-import { HISTORY_TOUR } from "@/lib/tours";
 
 type DisplaySession = {
   id: string;
@@ -16,8 +13,6 @@ type DisplaySession = {
 };
 
 const History = () => {
-  const tourGuide = useTourGuide("history", HISTORY_TOUR);
-
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [currentMessages, setCurrentMessages] = useState<Message[]>([]);
   const [activeId, setActiveId] = useState<string>("current");
@@ -185,7 +180,7 @@ const History = () => {
     <DashboardLayout title="Chat History">
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
         <aside className="hidden w-80 flex-col border-r border-white/10 px-6 py-8 text-sm text-slate-300 md:flex">
-          <label className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 py-[7px] pl-[11px] pr-0 text-xs uppercase tracking-wide text-slate-300" data-history-search>
+          <label className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 py-[7px] pl-[11px] pr-0 text-xs uppercase tracking-wide text-slate-300">
             <span className="text-[10px] font-semibold text-[#FF4DA6]">
               Search
             </span>
@@ -197,13 +192,10 @@ const History = () => {
               className="flex-1 bg-transparent text-[12px] text-white placeholder:text-slate-400 focus:outline-none"
             />
           </label>
-          <div data-history-sessions>
-            {renderSessionList()}
-          </div>
+          {renderSessionList()}
           <button
             type="button"
             onClick={handleClearHistory}
-            data-history-actions
             className="mt-6 inline-flex items-center justify-center rounded-lg border border-[#FF4DA6]/50 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#FF4DA6] transition-colors duration-200 hover:bg-[#FF4DA6]/15"
           >
             Clear saved history
@@ -345,23 +337,6 @@ const History = () => {
           </div>
         </section>
       </div>
-
-      <TourGuideOverlay
-        isActive={tourGuide.isActive}
-        currentStep={tourGuide.currentStep}
-        elementRect={tourGuide.elementRect}
-        currentStepIndex={tourGuide.currentStepIndex}
-        totalSteps={tourGuide.totalSteps}
-        isLastStep={tourGuide.isLastStep}
-        onNext={() => {
-          if (tourGuide.isLastStep) {
-            tourGuide.completeTour();
-          } else {
-            tourGuide.nextStep();
-          }
-        }}
-        onSkip={tourGuide.skipTour}
-      />
     </DashboardLayout>
   );
 };
