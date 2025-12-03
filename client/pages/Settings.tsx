@@ -82,7 +82,7 @@ const Settings = () => {
         <section className="flex-1 min-h-0">
           <div className="relative h-full overflow-y-auto px-4 py-6 md:px-10">
             <div className="space-y-12 pb-16">
-              <section id="general" className="space-y-6" data-settings-general>
+              <section id="general" className="space-y-6">
                 <header className="space-y-1">
                   <h2 className="text-xl font-semibold text-white">
                     General preferences
