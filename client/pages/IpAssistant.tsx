@@ -11,6 +11,9 @@ import { IpAssistantSearch } from "@/components/ip/search";
 import { WhitelistDetailsModal } from "@/components/ip/assistant/WhitelistDetailsModal";
 import { WhitelistMonitor } from "@/components/ip/assistant/WhitelistMonitor";
 import { WelcomeScreen } from "@/components/ip/assistant/WelcomeScreen";
+import { TourGuideOverlay } from "@/components/tour/TourGuideOverlay";
+import { useTourGuide } from "@/hooks/useTourGuide";
+import { IP_ASSISTANT_TOUR } from "@/lib/tours";
 import {
   PopularIPGrid,
   AddRemixImageModal,
