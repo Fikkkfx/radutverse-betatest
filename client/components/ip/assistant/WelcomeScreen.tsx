@@ -99,6 +99,7 @@ export const WelcomeScreen = ({
             </button>
             <button
               onClick={onRemixWork}
+              data-remix-btn
               className="px-8 py-4 rounded-lg font-semibold text-white transition-all duration-200 bg-slate-700 hover:bg-slate-600 hover:shadow-lg hover:shadow-slate-600/30"
             >
               Remix or create works
