@@ -280,6 +280,8 @@ const IpAssistant = () => {
     new Set(),
   );
 
+  const tourGuide = useTourGuide("ip-assistant", IP_ASSISTANT_TOUR);
+
   // Check if asset allows derivatives based on license
   const allowsDerivatives = (asset: any): boolean => {
     if (!asset?.licenses || !Array.isArray(asset.licenses)) {
