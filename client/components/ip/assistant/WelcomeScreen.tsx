@@ -63,6 +63,7 @@ export const WelcomeScreen = ({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="h-full flex items-center justify-center px-4"
+      data-tour-welcome
     >
       {guideStep === "idle" ? (
         <div className="text-center max-w-2xl">
