@@ -182,10 +182,10 @@ const History = () => {
   );
 
   return (
-    <DashboardLayout title="Chat History">
+    <DashboardLayout title="Chat History" data-history-title={true}>
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
         <aside className="hidden w-80 flex-col border-r border-white/10 px-6 py-8 text-sm text-slate-300 md:flex">
-          <label className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 py-[7px] pl-[11px] pr-0 text-xs uppercase tracking-wide text-slate-300">
+          <label className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 py-[7px] pl-[11px] pr-0 text-xs uppercase tracking-wide text-slate-300" data-history-search>
             <span className="text-[10px] font-semibold text-[#FF4DA6]">
               Search
             </span>
@@ -197,10 +197,13 @@ const History = () => {
               className="flex-1 bg-transparent text-[12px] text-white placeholder:text-slate-400 focus:outline-none"
             />
           </label>
-          {renderSessionList()}
+          <div data-history-sessions>
+            {renderSessionList()}
+          </div>
           <button
             type="button"
             onClick={handleClearHistory}
+            data-history-actions
             className="mt-6 inline-flex items-center justify-center rounded-lg border border-[#FF4DA6]/50 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#FF4DA6] transition-colors duration-200 hover:bg-[#FF4DA6]/15"
           >
             Clear saved history
