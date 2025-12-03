@@ -206,7 +206,9 @@ export const TourGuideOverlay = ({
               <motion.div
                 className="h-full bg-gradient-to-r from-[#FF4DA6] to-[#ff77c2]"
                 initial={{ width: 0 }}
-                animate={{ width: `${((currentStepIndex + 1) / totalSteps) * 100}%` }}
+                animate={{
+                  width: `${((currentStepIndex + 1) / totalSteps) * 100}%`,
+                }}
                 transition={{ duration: 0.5 }}
               />
             </div>
