@@ -4101,6 +4101,23 @@ const IpAssistant = () => {
           </motion.div>
         </div>
       )}
+
+      <TourGuideOverlay
+        isActive={tourGuide.isActive}
+        currentStep={tourGuide.currentStep}
+        elementRect={tourGuide.elementRect}
+        currentStepIndex={tourGuide.currentStepIndex}
+        totalSteps={tourGuide.totalSteps}
+        isLastStep={tourGuide.isLastStep}
+        onNext={() => {
+          if (tourGuide.isLastStep) {
+            tourGuide.completeTour();
+          } else {
+            tourGuide.nextStep();
+          }
+        }}
+        onSkip={tourGuide.skipTour}
+      />
     </DashboardLayout>
   );
 };
