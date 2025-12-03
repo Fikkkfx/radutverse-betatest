@@ -2,6 +2,9 @@ import { useCallback, useState } from "react";
 
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import { Switch } from "@/components/ui/switch";
+import { TourGuideOverlay } from "@/components/tour/TourGuideOverlay";
+import { useTourGuide } from "@/hooks/useTourGuide";
+import { SETTINGS_TOUR } from "@/lib/tours";
 
 const sections = [
   { id: "general", label: "General" },
