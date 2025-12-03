@@ -11,8 +11,6 @@ const sections = [
 ];
 
 const Settings = () => {
-  const tourGuide = useTourGuide("settings", SETTINGS_TOUR);
-
   const [toggles, setToggles] = useState({
     darkMode: true,
     autosaveDrafts: false,
