@@ -28,43 +28,54 @@ export const TourGuideOverlay = ({
 }: TourGuideOverlayProps) => {
   if (!isActive || !currentStep || !elementRect) return null;
 
-  const getArrowPosition = (): { top: string; left: string } => {
+  const getTooltipPosition = (): { top: string; left: string } => {
     const { top, left, width, height } = elementRect;
     const viewportHeight = window.innerHeight;
     const viewportWidth = window.innerWidth;
+    const tooltipWidth = 320;
+    const tooltipHeight = 220;
+    const padding = 16;
 
     // Check if there's space below
-    if (top + height + 200 < viewportHeight) {
+    if (top + height + tooltipHeight + padding < viewportHeight) {
       return {
-        top: `${top + height + 20}px`,
-        left: `${left + width / 2 - 100}px`,
+        top: `${top + height + padding}px`,
+        left: `${Math.max(padding, Math.min(left + width / 2 - tooltipWidth / 2, viewportWidth - tooltipWidth - padding))}px`,
       };
     }
 
     // Check if there's space above
-    if (top - 200 > 0) {
+    if (top - tooltipHeight - padding > 0) {
       return {
-        top: `${top - 180}px`,
-        left: `${left + width / 2 - 100}px`,
+        top: `${top - tooltipHeight - padding}px`,
+        left: `${Math.max(padding, Math.min(left + width / 2 - tooltipWidth / 2, viewportWidth - tooltipWidth - padding))}px`,
       };
     }
 
     // Check if there's space to the right
-    if (left + width + 300 < viewportWidth) {
+    if (left + width + tooltipWidth + padding < viewportWidth) {
       return {
-        top: `${top + height / 2 - 100}px`,
-        left: `${left + width + 20}px`,
+        top: `${Math.max(padding, Math.min(top + height / 2 - tooltipHeight / 2, viewportHeight - tooltipHeight - padding))}px`,
+        left: `${left + width + padding}px`,
       };
     }
 
-    // Default to below
+    // Check if there's space to the left
+    if (left - tooltipWidth - padding > 0) {
+      return {
+        top: `${Math.max(padding, Math.min(top + height / 2 - tooltipHeight / 2, viewportHeight - tooltipHeight - padding))}px`,
+        left: `${left - tooltipWidth - padding}px`,
+      };
+    }
+
+    // Default: position below or use smaller tooltip on mobile
     return {
-      top: `${top + height + 20}px`,
-      left: `${left + width / 2 - 100}px`,
+      top: `${Math.min(top + height + padding, viewportHeight - tooltipHeight - padding)}px`,
+      left: `${Math.max(padding, Math.min(left + width / 2 - tooltipWidth / 2, viewportWidth - tooltipWidth - padding))}px`,
     };
   };
 
-  const arrowPosition = getArrowPosition();
+  const tooltipPosition = getTooltipPosition();
 
   return (
     <AnimatePresence>
@@ -77,7 +88,7 @@ export const TourGuideOverlay = ({
       >
         {/* Dark overlay */}
         <motion.div
-          className="absolute inset-0 bg-black/50"
+          className="absolute inset-0 bg-black/50 backdrop-blur-sm pointer-events-auto"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -110,19 +121,19 @@ export const TourGuideOverlay = ({
         <motion.div
           className="absolute pointer-events-auto"
           style={{
-            top: arrowPosition.top,
-            left: arrowPosition.left,
-            width: "320px",
+            top: tooltipPosition.top,
+            left: tooltipPosition.left,
+            width: "clamp(280px, 90vw, 360px)",
           }}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 10 }}
-          transition={{ delay: 0.2 }}
+          initial={{ opacity: 0, y: 10, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 10, scale: 0.95 }}
+          transition={{ delay: 0.2, duration: 0.3 }}
         >
           <motion.div
-            className="bg-gradient-to-br from-slate-900 to-slate-800 border border-[#FF4DA6]/30 rounded-lg p-4 shadow-xl"
+            className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 border border-[#FF4DA6]/40 rounded-xl p-4 shadow-2xl backdrop-blur-md"
             animate={{
-              y: [0, -6, 0],
+              y: [0, -4, 0],
             }}
             transition={{
               duration: 3,
@@ -131,44 +142,73 @@ export const TourGuideOverlay = ({
             }}
           >
             {/* Step counter */}
-            <div className="flex items-center justify-between mb-2">
-              <div className="text-xs font-semibold text-[#FF4DA6] uppercase tracking-wide">
-                {currentStepIndex + 1} of {totalSteps}
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center gap-2">
+                <div className="flex items-center justify-center w-6 h-6 rounded-full bg-[#FF4DA6]/20 border border-[#FF4DA6]/50">
+                  <span className="text-xs font-bold text-[#FF4DA6]">
+                    {currentStepIndex + 1}
+                  </span>
+                </div>
+                <div className="text-xs font-semibold text-[#FF4DA6]/70 uppercase tracking-wide">
+                  Step {currentStepIndex + 1} of {totalSteps}
+                </div>
               </div>
               <button
                 onClick={onSkip}
-                className="text-slate-400 hover:text-white transition-colors"
+                className="text-slate-400 hover:text-slate-200 hover:bg-white/10 rounded-md p-1 transition-colors"
                 aria-label="Skip tour"
               >
                 <X size={16} />
               </button>
             </div>
 
+            {/* Divider */}
+            <div className="h-px bg-gradient-to-r from-[#FF4DA6]/20 via-[#FF4DA6]/50 to-[#FF4DA6]/20 mb-3" />
+
             {/* Title */}
-            <h3 className="text-white font-semibold text-sm mb-1">
+            <h3 className="text-white font-semibold text-sm mb-2">
               {currentStep.title}
             </h3>
 
             {/* Description */}
-            <p className="text-slate-300 text-sm mb-4 leading-relaxed">
+            <p className="text-slate-300 text-xs mb-4 leading-relaxed">
               {currentStep.description}
             </p>
 
             {/* Buttons */}
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-2 pt-2">
               <button
                 onClick={onSkip}
-                className="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors"
+                className="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200"
               >
-                Skip
+                Skip Tour
               </button>
               <button
                 onClick={onNext}
-                className="flex items-center gap-2 px-4 py-2 bg-[#FF4DA6] hover:bg-[#FF4DA6]/90 text-white rounded-lg font-semibold transition-all duration-200 text-sm"
+                className="flex items-center gap-1.5 px-4 py-1.5 bg-gradient-to-r from-[#FF4DA6] to-[#ff77c2] hover:from-[#FF4DA6]/90 hover:to-[#ff77c2]/90 text-white rounded-lg font-semibold transition-all duration-200 text-xs shadow-lg shadow-[#FF4DA6]/25 hover:shadow-[#FF4DA6]/40"
               >
-                {isLastStep ? "Done" : "Next"}
-                <ChevronRight size={16} />
+                {isLastStep ? (
+                  <>
+                    <span>Done</span>
+                    <span className="text-sm">✓</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Next</span>
+                    <ChevronRight size={14} />
+                  </>
+                )}
               </button>
+            </div>
+
+            {/* Progress bar */}
+            <div className="mt-3 h-1 bg-white/10 rounded-full overflow-hidden">
+              <motion.div
+                className="h-full bg-gradient-to-r from-[#FF4DA6] to-[#ff77c2]"
+                initial={{ width: 0 }}
+                animate={{ width: `${((currentStepIndex + 1) / totalSteps) * 100}%` }}
+                transition={{ duration: 0.5 }}
+              />
             </div>
           </motion.div>
         </motion.div>
