@@ -16,6 +16,8 @@ type DisplaySession = {
 };
 
 const History = () => {
+  const tourGuide = useTourGuide("history", HISTORY_TOUR);
+
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [currentMessages, setCurrentMessages] = useState<Message[]>([]);
   const [activeId, setActiveId] = useState<string>("current");
