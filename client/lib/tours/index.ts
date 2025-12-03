@@ -63,7 +63,7 @@ export const SETTINGS_TOUR: TourStep[] = [
 export const HISTORY_TOUR: TourStep[] = [
   {
     id: "history-intro",
-    selector: "[data-history-title]",
+    selector: ".chat-wrap header h1",
     title: "Chat History",
     description:
       "View all your previous conversations and quickly access past sessions.",
