@@ -3,6 +3,9 @@ import DashboardLayout from "@/components/layout/DashboardLayout";
 import { CURRENT_SESSION_KEY, STORAGE_KEY } from "@/lib/ip-assistant/constants";
 import { getMessagePreview } from "@/lib/ip-assistant/utils";
 import { type ChatSession, type Message } from "@/lib/ip-assistant/types";
+import { TourGuideOverlay } from "@/components/tour/TourGuideOverlay";
+import { useTourGuide } from "@/hooks/useTourGuide";
+import { HISTORY_TOUR } from "@/lib/tours";
 
 type DisplaySession = {
   id: string;
