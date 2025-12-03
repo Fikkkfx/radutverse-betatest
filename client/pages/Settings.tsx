@@ -65,7 +65,7 @@ const Settings = () => {
           <div className="text-xs font-semibold uppercase tracking-wide text-slate-400">
             Sections
           </div>
-          <nav className="mt-4 flex flex-col gap-2" data-settings-nav>
+          <nav className="mt-4 flex flex-col gap-2">
             {sections.map((section) => (
               <button
                 key={section.id}
