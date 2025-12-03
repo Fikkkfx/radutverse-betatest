@@ -33,7 +33,7 @@ export const IP_ASSISTANT_TOUR: TourStep[] = [
 export const SETTINGS_TOUR: TourStep[] = [
   {
     id: "settings-intro",
-    selector: "[data-settings-title]",
+    selector: ".chat-wrap header h1",
     title: "Settings Page",
     description:
       "Manage your application preferences and integrations in one place.",
