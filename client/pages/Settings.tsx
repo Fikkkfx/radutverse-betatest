@@ -324,7 +324,7 @@ const Settings = () => {
                 </div>
               </section>
 
-              <section id="integrations" className="space-y-6">
+              <section id="integrations" className="space-y-6" data-settings-integrations>
                 <header className="space-y-1">
                   <h2 className="text-xl font-semibold text-white">
                     Integrations
