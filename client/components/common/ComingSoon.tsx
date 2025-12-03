@@ -1,13 +1,21 @@
-import type { ReactNode } from "react";
+import type { ReactNode, HTMLAttributes } from "react";
 
-interface ComingSoonProps {
+interface ComingSoonProps extends HTMLAttributes<HTMLDivElement> {
   title: string;
   description?: string;
   actions?: ReactNode;
 }
 
-const ComingSoon = ({ title, description, actions }: ComingSoonProps) => (
-  <div className="flex flex-1 items-center justify-center px-4 py-16">
+const ComingSoon = ({
+  title,
+  description,
+  actions,
+  ...props
+}: ComingSoonProps) => (
+  <div
+    className="flex flex-1 items-center justify-center px-4 py-16"
+    {...props}
+  >
     <div className="max-w-xl text-center space-y-4">
       <span className="inline-flex items-center justify-center rounded-full border border-[#FF4DA6]/40 bg-[#FF4DA6]/10 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-[#FF4DA6]">
         Coming Soon

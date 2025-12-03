@@ -63,6 +63,7 @@ export const WelcomeScreen = ({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="h-full flex items-center justify-center px-4"
+      data-tour-welcome
     >
       {guideStep === "idle" ? (
         <div className="text-center max-w-2xl">
@@ -98,6 +99,7 @@ export const WelcomeScreen = ({
             </button>
             <button
               onClick={onRemixWork}
+              data-remix-btn
               className="px-8 py-4 rounded-lg font-semibold text-white transition-all duration-200 bg-slate-700 hover:bg-slate-600 hover:shadow-lg hover:shadow-slate-600/30"
             >
               Remix or create works

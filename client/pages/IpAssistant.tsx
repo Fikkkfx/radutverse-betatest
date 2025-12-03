@@ -11,6 +11,9 @@ import { IpAssistantSearch } from "@/components/ip/search";
 import { WhitelistDetailsModal } from "@/components/ip/assistant/WhitelistDetailsModal";
 import { WhitelistMonitor } from "@/components/ip/assistant/WhitelistMonitor";
 import { WelcomeScreen } from "@/components/ip/assistant/WelcomeScreen";
+import { TourGuideOverlay } from "@/components/tour/TourGuideOverlay";
+import { useTourGuide } from "@/hooks/useTourGuide";
+import { IP_ASSISTANT_TOUR } from "@/lib/tours";
 import {
   PopularIPGrid,
   AddRemixImageModal,
@@ -276,6 +279,8 @@ const IpAssistant = () => {
   const [capturedAssetIds, setCapturedAssetIds] = useState<Set<string>>(
     new Set(),
   );
+
+  const tourGuide = useTourGuide("ip-assistant", IP_ASSISTANT_TOUR);
 
   // Check if asset allows derivatives based on license
   const allowsDerivatives = (asset: any): boolean => {
@@ -4096,6 +4101,23 @@ const IpAssistant = () => {
           </motion.div>
         </div>
       )}
+
+      <TourGuideOverlay
+        isActive={tourGuide.isActive}
+        currentStep={tourGuide.currentStep}
+        elementRect={tourGuide.elementRect}
+        currentStepIndex={tourGuide.currentStepIndex}
+        totalSteps={tourGuide.totalSteps}
+        isLastStep={tourGuide.isLastStep}
+        onNext={() => {
+          if (tourGuide.isLastStep) {
+            tourGuide.completeTour();
+          } else {
+            tourGuide.nextStep();
+          }
+        }}
+        onSkip={tourGuide.skipTour}
+      />
     </DashboardLayout>
   );
 };

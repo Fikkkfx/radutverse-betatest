@@ -23,8 +23,12 @@ import { calculatePerceptualHash } from "@/lib/utils/perceptual-hash";
 import { getImageVisionDescription } from "@/lib/utils/vision-api";
 import { compressToBlob, compressAndEnsureSize } from "@/lib/utils/image";
 import { CreationContext } from "@/context/CreationContext";
+import { TourGuideOverlay } from "@/components/tour/TourGuideOverlay";
+import { useTourGuide } from "@/hooks/useTourGuide";
+import { IP_IMAGINE_TOUR } from "@/lib/tours";
 
 const IpImagine = () => {
+  const tourGuide = useTourGuide("ip-imagine", IP_IMAGINE_TOUR);
   const context = useContext(CreationContext);
   const creations = context?.creations || [];
   const guestMode = context?.guestMode || false;
@@ -733,6 +737,23 @@ const IpImagine = () => {
           />
         )}
       </AnimatePresence>
+
+      <TourGuideOverlay
+        isActive={tourGuide.isActive}
+        currentStep={tourGuide.currentStep}
+        elementRect={tourGuide.elementRect}
+        currentStepIndex={tourGuide.currentStepIndex}
+        totalSteps={tourGuide.totalSteps}
+        isLastStep={tourGuide.isLastStep}
+        onNext={() => {
+          if (tourGuide.isLastStep) {
+            tourGuide.completeTour();
+          } else {
+            tourGuide.nextStep();
+          }
+        }}
+        onSkip={tourGuide.skipTour}
+      />
     </DashboardLayout>
   );
 };
